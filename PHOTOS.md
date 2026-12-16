@@ -14,7 +14,7 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 ## Homepage hero (3 slides)
 
 - [x] My Surrender — band photo at the graffiti wall (Dec 15, 2026)
-- [ ] Banales — press photo, full bleed
+- [x] Banales — live photo, vocalist mid-scream (Dec 15, 2026)
 - [ ] Lombardi — artist photo, full bleed
 
 ## Artists
@@ -23,7 +23,7 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 |---|---|---|---|---|---|---|
 | Arvada | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Austin Wyatt | Simple | [ ] | [ ] | [ ] latest release | — | [ ] bio |
-| Banales | Simple | [ ] | [ ] | [x] EP (low-res, send original) | — | [ ] bio · [x] EP title · [ ] release date |
+| Banales | Simple | [ ] | [x] | [x] EP (low-res, send original) | — | [ ] bio · [x] EP title · [ ] release date |
 | Constant Disrepair | Mini-site | [ ] | — | [ ] latest release | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | Devices Divide Us | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Hillkrunk | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |

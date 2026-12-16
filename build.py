@@ -25,7 +25,9 @@ CIRCLE = [  # footer "The Circle"
 ARTISTS = [
     dict(slug="arvada", name="Arvada", template="tribute"),
     dict(slug="austin-wyatt", name="Austin Wyatt", template="simple"),
-    dict(slug="banales", name="Banales", template="simple"),
+    dict(slug="banales", name="Banales", template="simple",
+         hero="assets/img/banales-hero.jpg", hero_pos="center 42%",
+         hero_alt="Banales playing live, the vocalist mid-scream in front of a projected sky"),
     dict(slug="constant-disrepair", name="Constant Disrepair", template="mini"),
     dict(slug="devices-divide-us", name="Devices Divide Us", template="tribute",
          bio=["A discography that never got its due, coming to End Of The Circle."]),
@@ -67,7 +69,9 @@ HERO = [
     dict(kicker="EOTC002 · New release", title="Banales",
          body="Where Do You Bloom? — the new EP. Release date to be announced.",
          cta="Banales", href="artists/banales/",
-         photo="Banales — press photo, full bleed"),
+         photo="Banales — press photo, full bleed",
+         img="assets/img/banales-hero.jpg", pos="center 42%",
+         alt="Banales playing live, the vocalist mid-scream in front of a projected sky"),
     dict(kicker="EOTC003 · Reissue", title="Lombardi",
          body="Sounds From The Garden, now on End Of The Circle.",
          cta="Sounds From The Garden", href="artists/lombardi/#music",
@@ -112,10 +116,11 @@ def asset(p, here):
     return "/" + p if MODE == "prod" else "../" * here.count("/") + p
 
 
-def photo(src, alt, here, label, cls="", dark=False):
+def photo(src, alt, here, label, cls="", dark=False, pos=None):
     """Real image if we have one, otherwise a labelled placeholder."""
     if src:
-        return f'<img class="cover {cls}" src="{asset(src, here)}" alt="{e(alt)}">'
+        style = f' style="object-position:{pos}"' if pos else ""
+        return f'<img class="cover {cls}" src="{asset(src, here)}" alt="{e(alt)}"{style}>'
     return ph(label, cls, dark)
 
 
@@ -206,7 +211,7 @@ def build_home():
     slides, dots = "", ""
     for k, s in enumerate(HERO):
         slides += f'''<div class="slide{" on" if k == 0 else ""}" aria-roledescription="slide" aria-label="{k+1} of {len(HERO)}">
-  {photo(s.get("img"), s.get("alt", ""), here, s["photo"], dark=True)}
+  {photo(s.get("img"), s.get("alt", ""), here, s["photo"], dark=True, pos=s.get("pos"))}
   <div class="copy wrap"><div class="text">
     <span class="kicker mono">{e(s["kicker"])}</span><h2>{e(s["title"])}</h2><p>{e(s["body"])}</p>
     <div><a class="btn light" href="{link(s["href"], here)}">{e(s["cta"])}</a></div>
@@ -290,13 +295,13 @@ def build_artist(a):
 <section class="section wrap" id="about" aria-labelledby="h-a"><div class="sec-head"><h2 id="h-a">About</h2></div><div class="feature">{ph(f"{a['name']} — band/artist photo", "land")}<div class="prose">{bio_html(a)}</div></div></section>
 <span id="release"></span>{back}'''
     elif t == "simple":
-        body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True)}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
+        body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True, pos=a.get("hero_pos"))}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
 <section class="section wrap" aria-labelledby="h-a"><div class="sec-head"><h2 id="h-a">About</h2></div><div class="prose">{bio_html(a)}</div></section>
 {release_feature(a, here)}
 <section class="section wrap" aria-labelledby="h-s"><div class="sec-head"><h2 id="h-s">Shop</h2></div>{goods_grid(a["name"] + " ")}</section>{back}'''
     else:  # tribute
         gallery = "".join(f"<div>{ph(a['name'] + f' — archive item {k}', 'sq')}</div>" for k in range(1, 9))
-        body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True)}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
+        body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True, pos=a.get("hero_pos"))}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
 <section class="section wrap" aria-labelledby="h-b"><div class="bio-center"><h2 id="h-b" class="label" style="margin:0 0 28px">Bio</h2><div class="prose">{bio_html(a)}</div></div></section>
 {release_feature(a, here)}
 <section class="section wrap" aria-labelledby="h-g"><div class="sec-head"><h2 id="h-g">Archive</h2><span class="label note">Photos, flyers, merch, ephemera</span></div><div class="grid4">{gallery}</div></section>{back}'''
