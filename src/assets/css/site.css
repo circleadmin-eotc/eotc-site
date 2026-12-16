@@ -163,3 +163,5 @@ img.cover.sq{aspect-ratio:1/1;height:auto;display:block}
 .hero .slide::before{content:"";position:absolute;inset:0 0 auto 0;height:180px;z-index:1;pointer-events:none;
   background:linear-gradient(to bottom,rgba(10,10,10,.75),rgba(10,10,10,0))}
 .hero .slide img.cover{object-position:center 50%}
+
+img.cover.land{aspect-ratio:3/2;height:auto;display:block}

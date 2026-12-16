@@ -15,7 +15,7 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 
 - [x] My Surrender — band photo at the graffiti wall (Dec 15, 2026)
 - [x] Banales — live photo, vocalist mid-scream (Dec 15, 2026)
-- [ ] Lombardi — artist photo, full bleed
+- [x] Lombardi — seated by the window (screenshot, 644px — send the original)
 
 ## Artists
 
@@ -27,7 +27,7 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 | Constant Disrepair | Mini-site | [ ] | — | [ ] latest release | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | Devices Divide Us | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Hillkrunk | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
-| Lombardi | Mini-site | [ ] | — | [x] Sounds From The Garden (800px, send 3000px) | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
+| Lombardi | Mini-site | [ ] | — | [x] Sounds From The Garden (800px, send 3000px) | [x] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | My Surrender | Tribute | [ ] | [x] | [x] Colors For The American Home | [ ] archive: insert scans, live photos, flyers, merch | [ ] fuller bio (history dump) |
 | OMB NSane | Mini-site | [ ] | — | [ ] latest release | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | Piston Honda | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |

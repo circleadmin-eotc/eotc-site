@@ -32,7 +32,9 @@ ARTISTS = [
     dict(slug="devices-divide-us", name="Devices Divide Us", template="tribute",
          bio=["A discography that never got its due, coming to End Of The Circle."]),
     dict(slug="hillkrunk", name="Hillkrunk", template="tribute"),
-    dict(slug="lombardi", name="Lombardi", template="mini", domain="musicbylombardi.com"),
+    dict(slug="lombardi", name="Lombardi", template="mini", domain="musicbylombardi.com",
+         photo="assets/img/lombardi-hero.jpg", photo_pos="center 30%",
+         photo_alt="Lombardi seated by a tall window, hood up and head in his hands, beside a potted plant"),
     dict(slug="my-surrender", name="My Surrender", template="tribute",
          hero="assets/img/my-surrender-hero.jpg",
          hero_alt="My Surrender, four band members in front of a graffitied brick wall reading There is a question, this is the answer",
@@ -75,7 +77,9 @@ HERO = [
     dict(kicker="EOTC003 · Reissue", title="Lombardi",
          body="Sounds From The Garden, now on End Of The Circle.",
          cta="Sounds From The Garden", href="artists/lombardi/#music",
-         photo="Lombardi — artist photo, full bleed"),
+         photo="Lombardi — artist photo, full bleed",
+         img="assets/img/lombardi-hero.jpg", pos="center 32%",
+         alt="Lombardi seated by a tall window, hood up and head in his hands, beside a potted plant"),
 ]
 
 MERCH = [  # placeholders until the store is chosen
@@ -292,7 +296,7 @@ def build_artist(a):
 <div style="margin-top:40px">{ph(f"{a['name']} — music video still (embed goes here)", "wide", dark=True)}</div></section>
 <section class="section wrap" id="events" aria-labelledby="h-e"><div class="sec-head"><h2 id="h-e">Events</h2></div><p class="empty">No dates announced.</p></section>
 <section class="section wrap" id="shop" aria-labelledby="h-s"><div class="sec-head"><h2 id="h-s">Shop</h2></div>{goods_grid(a["name"] + " ")}</section>
-<section class="section wrap" id="about" aria-labelledby="h-a"><div class="sec-head"><h2 id="h-a">About</h2></div><div class="feature">{ph(f"{a['name']} — band/artist photo", "land")}<div class="prose">{bio_html(a)}</div></div></section>
+<section class="section wrap" id="about" aria-labelledby="h-a"><div class="sec-head"><h2 id="h-a">About</h2></div><div class="feature">{photo(a.get("photo"), a.get("photo_alt", ""), here, f"{a['name']} — band/artist photo", "land", pos=a.get("photo_pos"))}<div class="prose">{bio_html(a)}</div></div></section>
 <span id="release"></span>{back}'''
     elif t == "simple":
         body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True, pos=a.get("hero_pos"))}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
