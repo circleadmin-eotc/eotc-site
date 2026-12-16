@@ -13,7 +13,7 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 
 ## Homepage hero (3 slides)
 
-- [ ] My Surrender — archival live photo, full bleed
+- [x] My Surrender — band photo at the graffiti wall (Dec 15, 2026)
 - [ ] Banales — press photo, full bleed
 - [ ] Lombardi — artist photo, full bleed
 
@@ -28,7 +28,7 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 | Devices Divide Us | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Hillkrunk | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Lombardi | Mini-site | [ ] | — | [ ] Sounds From The Garden | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
-| My Surrender | Tribute | [ ] | [ ] | [ ] Colors For The American Home | [ ] archive: insert scans, live photos, flyers, merch | [ ] fuller bio (history dump) |
+| My Surrender | Tribute | [ ] | [x] | [ ] Colors For The American Home | [ ] archive: insert scans, live photos, flyers, merch | [ ] fuller bio (history dump) |
 | OMB NSane | Mini-site | [ ] | — | [ ] latest release | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | Piston Honda | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Spite House | Simple | [ ] | [ ] | [ ] | — | [ ] bio |

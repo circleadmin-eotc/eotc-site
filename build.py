@@ -32,6 +32,8 @@ ARTISTS = [
     dict(slug="hillkrunk", name="Hillkrunk", template="tribute"),
     dict(slug="lombardi", name="Lombardi", template="mini", domain="musicbylombardi.com"),
     dict(slug="my-surrender", name="My Surrender", template="tribute",
+         hero="assets/img/my-surrender-hero.jpg",
+         hero_alt="My Surrender, four band members in front of a graffitied brick wall reading There is a question, this is the answer",
          status="Memphis hardcore, 2000–2004",
          bio=["My Surrender was a Memphis hardcore band, active from 2000 to 2004.",
               "Their recordings are being remastered and reissued on End Of The Circle, "
@@ -56,7 +58,9 @@ HERO = [
          title="My Surrender",
          body="Colors For The American Home (2003), remastered and released properly for the first time — with the original insert art and an archive of the band.",
          cta="The release", href="artists/my-surrender/#release",
-         photo="My Surrender — archival live photo, full bleed"),
+         photo="My Surrender — archival live photo, full bleed",
+         img="assets/img/my-surrender-hero.jpg",
+         alt="My Surrender, four band members in front of a graffitied brick wall reading There is a question, this is the answer"),
     dict(kicker="EOTC002 · New release", title="Banales",
          body="A new EP. Release date to be announced.",
          cta="Banales", href="artists/banales/",
@@ -103,6 +107,13 @@ def link(target, here):
 
 def asset(p, here):
     return "/" + p if MODE == "prod" else "../" * here.count("/") + p
+
+
+def photo(src, alt, here, label, cls="", dark=False):
+    """Real image if we have one, otherwise a labelled placeholder."""
+    if src:
+        return f'<img class="cover {cls}" src="{asset(src, here)}" alt="{e(alt)}">'
+    return ph(label, cls, dark)
 
 
 def ph(label, cls="", dark=False):
@@ -192,7 +203,7 @@ def build_home():
     slides, dots = "", ""
     for k, s in enumerate(HERO):
         slides += f'''<div class="slide{" on" if k == 0 else ""}" aria-roledescription="slide" aria-label="{k+1} of {len(HERO)}">
-  {ph(s["photo"], dark=True)}
+  {photo(s.get("img"), s.get("alt", ""), here, s["photo"], dark=True)}
   <div class="copy wrap"><div class="text">
     <span class="kicker mono">{e(s["kicker"])}</span><h2>{e(s["title"])}</h2><p>{e(s["body"])}</p>
     <div><a class="btn light" href="{link(s["href"], here)}">{e(s["cta"])}</a></div>
@@ -276,13 +287,13 @@ def build_artist(a):
 <section class="section wrap" id="about" aria-labelledby="h-a"><div class="sec-head"><h2 id="h-a">About</h2></div><div class="feature">{ph(f"{a['name']} — band/artist photo", "land")}<div class="prose">{bio_html(a)}</div></div></section>
 <span id="release"></span>{back}'''
     elif t == "simple":
-        body = f'''<div class="artist-hero dark">{ph(f"{a['name']} — hero photo, full width", dark=True)}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
+        body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True)}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
 <section class="section wrap" aria-labelledby="h-a"><div class="sec-head"><h2 id="h-a">About</h2></div><div class="prose">{bio_html(a)}</div></section>
 {release_feature(a, here)}
 <section class="section wrap" aria-labelledby="h-s"><div class="sec-head"><h2 id="h-s">Shop</h2></div>{goods_grid(a["name"] + " ")}</section>{back}'''
     else:  # tribute
         gallery = "".join(f"<div>{ph(a['name'] + f' — archive item {k}', 'sq')}</div>" for k in range(1, 9))
-        body = f'''<div class="artist-hero dark">{ph(f"{a['name']} — hero photo, full width", dark=True)}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
+        body = f'''<div class="artist-hero dark">{photo(a.get("hero"), a.get("hero_alt", ""), here, f"{a['name']} — hero photo, full width", dark=True)}<div class="name wrap"><h1>{e(a["name"])}</h1>{status}</div></div>
 <section class="section wrap" aria-labelledby="h-b"><div class="bio-center"><h2 id="h-b" class="label" style="margin:0 0 28px">Bio</h2><div class="prose">{bio_html(a)}</div></div></section>
 {release_feature(a, here)}
 <section class="section wrap" aria-labelledby="h-g"><div class="sec-head"><h2 id="h-g">Archive</h2><span class="label note">Photos, flyers, merch, ephemera</span></div><div class="grid4">{gallery}</div></section>{back}'''
