@@ -45,11 +45,14 @@ ARTISTS = [
 
 # sort key = original release date (YYYY-MM), newest first
 RELEASES = [
-    dict(cat="EOTC002", artist="banales", title="EP title to come", orig="2026-12",
+    dict(cat="EOTC002", artist="banales", title="Where Do You Bloom?", orig="2026-12",
+         cover="assets/img/banales-where-do-you-bloom.jpg",
          info="2026 · EP · Digital", note="Forthcoming"),
     dict(cat="EOTC003", artist="lombardi", title="Sounds From The Garden", orig="2026-07",
+         cover="assets/img/lombardi-sounds-from-the-garden.jpg",
          info="Orig. 2026 · EOTC reissue · Digital"),
     dict(cat="EOTC001", artist="my-surrender", title="Colors For The American Home", orig="2003-02",
+         cover="assets/img/my-surrender-colors-for-the-american-home.jpg",
          info="Orig. Feb 2003 · Remastered 2026 · Digital", note="Forthcoming"),
 ]
 
@@ -62,7 +65,7 @@ HERO = [
          img="assets/img/my-surrender-hero.jpg",
          alt="My Surrender, four band members in front of a graffitied brick wall reading There is a question, this is the answer"),
     dict(kicker="EOTC002 · New release", title="Banales",
-         body="A new EP. Release date to be announced.",
+         body="Where Do You Bloom? — the new EP. Release date to be announced.",
          cta="Banales", href="artists/banales/",
          photo="Banales — press photo, full bleed"),
     dict(kicker="EOTC003 · Reissue", title="Lombardi",
@@ -181,7 +184,7 @@ def release_tile(r, here):
     a = A[r["artist"]]
     note = f' · {r["note"]}' if r.get("note") else ""
     return f'''<a class="tile" href="{link(f"artists/{a['slug']}/#release", here)}">
-  {ph(f"{a['name']} — {r['title']} cover art", "sq")}
+  {photo(r.get("cover"), f"{a['name']} — {r['title']} cover art", here, f"{a['name']} — {r['title']} cover art", "sq")}
   <div class="meta"><span class="cat mono">{r["cat"]}{e(note)}</span><span class="artist">{e(a["name"])}</span>
   <span class="title">{e(r["title"])}</span><span class="info mono">{e(r["info"])}</span></div></a>'''
 
@@ -258,7 +261,7 @@ def release_feature(a, here):
     r = rs[0]
     note = f'<span class="mono note">{e(r["note"])}</span>' if r.get("note") else ""
     return f'''<section class="section wrap" id="release" aria-labelledby="h-r"><div class="sec-head"><h2 id="h-r">Release</h2></div>
-<div class="feature">{ph(f"{a['name']} — {r['title']} cover art", "sq")}
+<div class="feature">{photo(r.get("cover"), f"{a['name']} — {r['title']} cover art", here, f"{a['name']} — {r['title']} cover art", "sq")}
 <div class="text"><span class="mono note">{r["cat"]}</span><h3>{e(r["title"])}</h3><span class="mono note">{e(r["info"])}</span>{note}
 <p class="note" style="margin:0">Listening and ordering links go here at release.</p></div></div></section>'''
 
@@ -279,7 +282,7 @@ def build_artist(a):
         body = f'''<div class="mini-mark wrap"><h1>{e(a["name"])}</h1>{status}</div>
 <nav class="mini-nav wrap" aria-label="{e(a['name'])}">{sub}</nav>
 <section class="section wrap" id="music" aria-labelledby="h-m"><div class="sec-head"><h2 id="h-m">Music</h2></div>
-<div class="feature">{ph(f"{a['name']} — current release cover art", "sq")}
+<div class="feature">{photo((artist_releases(a)[:1] or [{}])[0].get("cover"), f"{a['name']} — current release cover art", here, f"{a['name']} — current release cover art", "sq")}
 <div class="text">{"".join(f'<span class="mono note">{r["cat"]}</span><h3>{e(r["title"])}</h3><span class="mono note">{e(r["info"])}</span>' for r in artist_releases(a)[:1]) or '<span class="mono note">Music to come</span>'}</div></div>
 <div style="margin-top:40px">{ph(f"{a['name']} — music video still (embed goes here)", "wide", dark=True)}</div></section>
 <section class="section wrap" id="events" aria-labelledby="h-e"><div class="sec-head"><h2 id="h-e">Events</h2></div><p class="empty">No dates announced.</p></section>

@@ -23,12 +23,12 @@ Every grey or striped box on the site is a slot waiting for one of these. Send t
 |---|---|---|---|---|---|---|
 | Arvada | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Austin Wyatt | Simple | [ ] | [ ] | [ ] latest release | — | [ ] bio |
-| Banales | Simple | [ ] | [ ] | [ ] EP | — | [ ] bio · [ ] EP title & date |
+| Banales | Simple | [ ] | [ ] | [x] EP (low-res, send original) | — | [ ] bio · [x] EP title · [ ] release date |
 | Constant Disrepair | Mini-site | [ ] | — | [ ] latest release | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | Devices Divide Us | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Hillkrunk | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
-| Lombardi | Mini-site | [ ] | — | [ ] Sounds From The Garden | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
-| My Surrender | Tribute | [ ] | [x] | [ ] Colors For The American Home | [ ] archive: insert scans, live photos, flyers, merch | [ ] fuller bio (history dump) |
+| Lombardi | Mini-site | [ ] | — | [x] Sounds From The Garden (800px, send 3000px) | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
+| My Surrender | Tribute | [ ] | [x] | [x] Colors For The American Home | [ ] archive: insert scans, live photos, flyers, merch | [ ] fuller bio (history dump) |
 | OMB NSane | Mini-site | [ ] | — | [ ] latest release | [ ] artist photo (3:2) · [ ] video link · [ ] logo (optional) | [ ] bio |
 | Piston Honda | Tribute | [ ] | [ ] | [ ] | [ ] archive: 8+ items | [ ] bio |
 | Spite House | Simple | [ ] | [ ] | [ ] | — | [ ] bio |

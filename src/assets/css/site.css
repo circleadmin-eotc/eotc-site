@@ -152,7 +152,8 @@ main{padding-bottom:120px}
 }
 
 /* ---------- real photos ---------- */
-img.cover{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:grayscale(1)}
+img.cover{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+img.cover.sq{aspect-ratio:1/1;height:auto;display:block}
 .hero .slide img.cover{position:absolute;inset:0}
 .hero .slide::after,.artist-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 38%,rgba(10,10,10,0) 70%)}
